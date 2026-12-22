@@ -10,7 +10,7 @@
 \emergencystretch=2em
 \title{Erd\H{o}s Problem 65(ii): complete bipartite graphs minimise\\ the harmonic sum of cycle lengths when $n\le 3k+1$}
 \author{Fernando Moreno Ruiz\thanks{The proofs, programs and text were produced by AI agents (Claude, Anthropic) and examined by a separate AI referee agent. Not checked by hand by a human mathematician. See Section~\ref{sec:how}.}}
-\date{22 December 2026, version 2}
+\date{22 December 2026, version 3}
 \begin{document}\maketitle
 
 \section{Statement}
@@ -20,7 +20,7 @@ If $n\ge 2k$ then $\C(K_{k,n-k})=\{4,6,\dots,2k\}$, so $s(K_{k,n-k})=B_k$. Erd\H
 
 \begin{theorem}\label{thm:main}
 Let $k\ge2$ and $2k\le n\le 3k+1$. Every graph $G$ with $n$ vertices and at least $k(n-k)$ edges satisfies $s(G)\ge B_k$, with equality if and only if $G\cong K_{k,n-k}$.
-For $n<2k+1+2\sqrt{k-1}$, and for $k\le3$, the proof uses only results published with their proofs (and, for $k=3$, $n=10$, the computation of Section~\ref{sec:finite}). For $k\ge4$ and $2k+1+2\sqrt{k-1}\le n\le3k+1$ it also uses Theorem~1.7 of Brandt, Faudree and Goddard \cite{BFG}, whose proof is given in Brandt's thesis.
+For $k\le5$, and for $n<2k+1+2\sqrt{k-1}$, the proof uses only results published with their proofs. For $k\ge6$ and $2k+1+2\sqrt{k-1}\le n\le3k+1$ it also uses Theorem~1.7 of Brandt, Faudree and Goddard \cite{BFG}, whose proof is given in Brandt's thesis.
 \end{theorem}
 
 \begin{theorem}\label{thm:classes}
@@ -33,14 +33,15 @@ The conclusion of Theorem~\ref{thm:main} also holds
 
 \paragraph{What was known.} Milojevi\'c, Montgomery, Pokrovskiy and Sudakov \cite[Theorem~1.2]{MMPS} prove the conjecture, with uniqueness, for all $n\ge2k$ when $k$ is sufficiently large; no value of the threshold is given. Psykovsky \cite{Psy} gives a computer-assisted proof of the inequality for $k=2$ and all $n$ (without uniqueness) and restrictions on a smallest counterexample for $k=3$. A preprint on GitHub \cite{Wy} proves the conjecture, with uniqueness, for $k\ge4$ and $2k\le n\le2k+4$. Canli \cite{Canli} checks every graph with $n\le11$ by computer, and the working report of Erd\H{o}s Problem a Day on Problem~65 checks $n\le10$.
 
-\paragraph{What is new.} Not covered by the sources above: Theorem~\ref{thm:main} for $k\ge4$ and $\max(12,2k+5)\le n\le3k+1$, and Theorem~\ref{thm:classes} for $\max(12,2k+5)\le n$ in its two ranges. The proofs are short and combine known theorems on cycle lengths (Section~2). Theorem~\ref{thm:classes} and the range $n<2k+1+2\sqrt{k-1}$ of Theorem~\ref{thm:main} need no result whose proof is unpublished; the rest of Theorem~\ref{thm:main} uses \cite[Theorem~1.7]{BFG} for graphs that contain a triangle. The problem for $n\ge 3k+2$ and small $k$ is not settled here.
+\paragraph{What is new.} Not covered by the sources above: Theorem~\ref{thm:main} for $k\ge4$ and $\max(12,2k+5)\le n\le3k+1$, and Theorem~\ref{thm:classes} for $\max(12,2k+5)\le n$ in its two ranges. The proofs are short and combine known theorems on cycle lengths (Section~2); the base case and the deletion of a vertex of small degree follow \cite[Lemma~3.1]{MMPS} (see also the deletion proposition in \cite[\S6]{Wy}). Theorem~\ref{thm:classes}, Theorem~\ref{thm:main} for $k\le5$ (new for $n=13$ when $k=4$ and $n\in\{15,16\}$ when $k=5$), and Theorem~\ref{thm:main} for $k\ge6$ and $2k+5\le n<2k+1+2\sqrt{k-1}$ need no result whose proof is unpublished. The rest of Theorem~\ref{thm:main}, $k\ge6$ and $2k+1+2\sqrt{k-1}\le n\le3k+1$, uses \cite[Theorem~1.7]{BFG} for graphs that contain a triangle. The problem for $n\ge 3k+2$ and small $k$ is not settled here.
 
 \section{Results used}
-We quote the statements. [EG] and [BFG] were read in the original (for [BFG], the authors' copy of October 1997, whose theorem numbers we use); [B] in its original abstract and in the restatements \cite[Theorem~2.12]{BFG} and \cite[Theorem~2.5]{MMPS}; [J] in the literal restatement \cite[Theorem~1.1]{KLZ}.
+We quote the statements. [EG], [GHLM] and [BFG] were read in the original (for [BFG], the authors' copy of October 1997, whose theorem numbers we use); [B] in its original abstract and in the restatements \cite[Theorem~2.12]{BFG} and \cite[Theorem~2.5]{MMPS}; [J] in the literal restatement \cite[Theorem~1.1]{KLZ}.
 \begin{itemize}
 \item[\textbf{[B]}] Brandt \cite{Brandt}: every non-bipartite graph of order $n$ with more than $(n-1)^2/4+1$ edges contains cycles of every length between $3$ and the length of a longest cycle.
 \item[\textbf{[EG]}] Erd\H{o}s and Gallai \cite[(2.7)]{EG}: every graph with $n$ nodes and more than $(n-1)l/2$ edges ($l\ge2$) contains a circuit with more than $l$ edges.
 \item[\textbf{[J]}] Jackson \cite{Jackson}, as stated in \cite[Theorem~1.1]{KLZ}: let $H$ be bipartite with parts $X,Y$, $|X|=a\ge2$, $|Y|=b$, and every vertex of $X$ of degree at least $\delta$, where $\delta\le b$. If $a\le\delta$ and $b\le2\delta-2$ then $H$ has a cycle of length $2a$.
+\item[\textbf{[GHLM]}] Gao, Huo, Liu and Ma \cite[Theorem~1.3]{GHLM}: every graph with minimum degree at least $r+1$ contains $r$ cycles whose lengths form an arithmetic progression of $r$ terms with common difference one or two.
 \item[\textbf{[BFG]}] Brandt, Faudree and Goddard \cite[Theorem~1.7]{BFG}: every nonbipartite graph $G$ of order $n$ with minimum degree $\delta(G)\ge(n+2)/3$ is weakly pancyclic (of girth 3 or 4). Weakly pancyclic means: it contains cycles of every length between the girth and the circumference. The paper notes that there is no connectivity requirement and that the proof is in Brandt's thesis.
 \item[\textbf{[D]}] (elementary) A graph with minimum degree $\delta\ge2$ has a cycle of length at least $\delta+1$: the last vertex of a longest path has all its neighbours on the path.
 \end{itemize}
@@ -110,11 +111,13 @@ Let $G$ contain a triangle, have $n\le3k+1$ vertices, $e(G)=k(n-k)$ and $\delta(
 $G$ is non-bipartite and its circumference is at least $\delta+1\ge k+2$ by [D]. It suffices that $G$ has cycles of every length from $3$ to its circumference, for then $s(G)\ge\sum_{\ell=3}^{k+2}1/\ell>B_k$ by Lemma~\ref{lem:ineq}.
 (a) If $n<2k+1+2\sqrt{k-1}$, then $n^2-(4k+2)n+4k^2+5<0$, which is $k(n-k)>(n-1)^2/4+1$, and [B] gives these cycles.
 (b) In general $\delta(G)\ge k+1\ge(n+2)/3$, and [BFG] gives cycles of every length from the girth, $3$, to the circumference.
+
+(c) If $k\le5$ we do not need (b). By [GHLM] with $r=k$, $G$ has cycles whose lengths $\ell,\ell+t,\dots,\ell+(k-1)t$ ($t\in\{1,2\}$, $\ell\ge3$) are at most $n\le3k+1$, and it has a triangle. If $\ell\ge4$, then $s(G)\ge\frac13+\sum_{i<k}\frac1{\ell+it}$, which decreases in $\ell$; the largest admissible $\ell$ is $3k+1-(k-1)t$, and $t=1$ gives the smaller value, $\frac13+\sum_{x=2k+2}^{3k+1}\frac1x$. If $\ell=3$, then $s(G)\ge\sum_{i<k}\frac1{3+2i}$. For $k=2,3,4,5$ the smaller of the two bounds is $0.533$, $0.669$, $0.684$ and $0.694$, while $B_k=0.25$, $0.417$, $0.542$ and $0.642$. (For $k=6$ the first bound, $0.7009$, falls below $B_6=0.725$, so this argument stops at $k=5$.) The script \texttt{ghlm\_check.py} repeats this comparison in exact arithmetic over all such progressions.
 \end{proof}
 
 \begin{proof}[Proof of Theorems~\ref{thm:main} and~\ref{thm:classes}]
 Fix $k$ and induct on $n$, starting from Lemma~\ref{lem:base}. By Lemma~\ref{lem:exact} we may assume $e(G)=k(n-k)$, and by Lemma~\ref{lem:low} that $\delta(G)\ge k+1$; in the remaining case we show $s(G)>B_k$, so equality occurs only for $K_{k,n-k}$.
-For Theorem~\ref{thm:main}: if $G$ has a triangle use Proposition~\ref{prop:tri}; part~(a) covers $n<2k+1+2\sqrt{k-1}$ (for $k=3$ this is $n\le9$; $n=10$ is covered by the computation of Section~\ref{sec:finite}), and part~(b) the rest. If not, and $k\ge3$, then $n\le3k+1\le(2+\sqrt2)k$ and Proposition~\ref{prop:tf} applies; for $k=2$ the remaining case needs $n\ge8>3k+1$ and is empty.
+For Theorem~\ref{thm:main}: if $G$ has a triangle use Proposition~\ref{prop:tri}; part~(a) covers $n<2k+1+2\sqrt{k-1}$, part~(c) every $n\le3k+1$ when $k\le5$, and part~(b) the rest. If not, and $k\ge3$, then $n\le3k+1\le(2+\sqrt2)k$ and Proposition~\ref{prop:tf} applies; for $k=2$ the remaining case needs $n\ge8>3k+1$ and is empty.
 For Theorem~\ref{thm:classes}(a) use Proposition~\ref{prop:tf}, and for (b) Proposition~\ref{prop:bip}; both classes are closed under deleting vertices and edges, as Lemmas~\ref{lem:exact} and~\ref{lem:low} require.
 \end{proof}
 
@@ -124,14 +127,14 @@ Two programs written independently compute the exact set of cycle lengths of eve
 and on the graphs with $\delta\ge k+1$ for $(n,k)=(9,3),(10,3),(11,3)$ and $(11,4)$. No graph has $s(G)<B_k$, and only $K_{k,n-k}$ attains $B_k$; both programs test that a graph attaining $B_k$ is $K_{k,n-k}$ and exit with a non-zero status otherwise, or if some graph is below $B_k$. Deliberately wrong inputs ($K_{2,6}$ tested against $B_3$, and $K_{3,5}$ minus an edge against $B_3$) are rejected. These checks overlap Canli's exhaustive computation for $n\le11$ \cite{Canli}; the independent referee agent also checked $(n,k)=(12,4)$ with $\delta\ge5$ ($5\,541\,445$ graphs) with its own program, with the same outcome.
 
 \begin{remark}
-By Lemma~\ref{lem:low}, the statement for $(k,n)$ follows from the one for $(k,n-1)$ together with a check of the graphs with $\delta\ge k+1$. Thus the checks at $(10,3)$ and $(11,3)$ prove the theorem for $k=3$, $n\le11$ without [BFG] (for $n\le11$ this is also in \cite{Canli}).
+By Lemma~\ref{lem:low}, the statement for $(k,n)$ follows from the one for $(k,n-1)$ together with a check of the graphs with $\delta\ge k+1$. Thus the check at $(11,3)$ extends the theorem for $k=3$ to $n=11$, just beyond $3k+1$; this case is also in \cite{Canli}.
 \end{remark}
 
 \section{Limits, and what the proof does not give}
-For $n\ge3k+2$ and small $k$ the problem stays open. Lemma~\ref{lem:jackson} needs $|V\setminus X|\le2k$, and [BFG] needs $\delta\ge(n+2)/3$. Two related results do not imply ours: J.~Lin \cite{Lin} finds $k$ admissible cycles (lengths in arithmetic progression with difference 1 or 2) at the same edge threshold, without fixing where they start; Nikiforov and Schelp \cite{NS} obtain many cycle lengths when $\delta\ge n/c$ for $n$ sufficiently large.
+For $n\ge3k+2$ and small $k$ the problem stays open. Lemma~\ref{lem:jackson} needs $|V\setminus X|\le2k$, [BFG] needs $\delta\ge(n+2)/3$, and the argument of Proposition~\ref{prop:tri}(c) stops at $k=5$. Two related results do not imply ours: J.~Lin \cite{Lin} finds $k$ admissible cycles (lengths in arithmetic progression with difference 1 or 2) at the same edge threshold, without fixing where they start; Nikiforov and Schelp \cite{NS} obtain many cycle lengths when $\delta\ge n/c$ for $n$ sufficiently large.
 
 \section{How this was produced}\label{sec:how}
-All the work was done by AI agents (Claude Opus, Anthropic, in Claude Code). A coordinating agent wrote the first proof. A second agent checked every step and read each cited statement in a source. A third agent proposed the bipartite range. An independent referee agent, which had not taken part, examined version~1 from scratch, re-derived each step, re-read the sources and re-ran the checks with its own program; it found no error and asked for the changes made in this version (the scope of the dependence on [BFG], the missing references \cite{Wy,Canli}, and an exit status for \texttt{spectrum.cpp}). The human author chose to submit the work and did not verify the mathematics by hand. Programs and data: \url{https://github.com/f3rnandomoreno/erdos-65-harmonic-cycle-lengths}.
+All the work was done by AI agents (Claude Opus, Anthropic, in Claude Code). A coordinating agent wrote the first proof. A second agent checked every step and read each cited statement in a source. A third agent proposed the bipartite range. An independent referee agent, which had not taken part, examined version~1 from scratch, re-derived each step, re-read the sources and re-ran the checks with its own program; it found no error and asked for the changes made in this version (the scope of the dependence on [BFG], the missing references \cite{Wy,Canli}, and an exit status for \texttt{spectrum.cpp}). A further agent, playing the role of the site's reviewer on version~2, found no error and pointed out that [GHLM] removes the dependence on [BFG] for $k\le5$ and that the base case follows \cite[Lemma~3.1]{MMPS}; version~3 includes both. The human author chose to submit the work and did not verify the mathematics by hand. Programs and data: \url{https://github.com/f3rnandomoreno/erdos-65-harmonic-cycle-lengths}.
 
 \begin{thebibliography}{99}\small
 \bibitem{BFG} S.~Brandt, R.~Faudree, W.~Goddard, Weakly pancyclic graphs, \emph{J. Graph Theory} 27 (1998) 141--176. Authors' copy: \url{http://people.cs.clemson.edu/~goddard/papers/weakpanFinal.pdf}.
@@ -139,6 +142,7 @@ All the work was done by AI agents (Claude Opus, Anthropic, in Claude Code). A c
 \bibitem{FC} Google DeepMind, Formal Conjectures, \texttt{ErdosProblems/65.lean}, \url{https://github.com/google-deepmind/formal-conjectures}.
 \bibitem{Brandt} S.~Brandt, A sufficient condition for all short cycles, \emph{Discrete Appl. Math.} 79 (1997) 63--66. Also \cite[Theorem~2.12]{BFG} and \cite[Theorem~2.5]{MMPS}.
 \bibitem{EG} P.~Erd\H{o}s, T.~Gallai, On maximal paths and circuits of graphs, \emph{Acta Math. Acad. Sci. Hungar.} 10 (1959) 337--356, \url{https://users.renyi.hu/~p_erdos/1959-10.pdf}.
+\bibitem{GHLM} J.~Gao, Q.~Huo, C.-H.~Liu, J.~Ma, A unified proof of conjectures on cycle lengths in graphs, \emph{Int. Math. Res. Not.} (2022), \url{https://arxiv.org/abs/1904.08126}.
 \bibitem{Jackson} B.~Jackson, Cycles in bipartite graphs, \emph{J. Combin. Theory Ser. B} 30 (1981) 332--342.
 \bibitem{KLZ} A.~Kostochka, R.~Luo, D.~Zirlin, Super-pancyclic hypergraphs and bipartite graphs, \url{https://arxiv.org/abs/1905.03758}.
 \bibitem{Lin} J.~Lin, \url{https://arxiv.org/abs/2603.27975}.
