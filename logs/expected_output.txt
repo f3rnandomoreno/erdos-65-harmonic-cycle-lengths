@@ -1,0 +1,58 @@
+n=4 k=2 edges=4 
+d=2 graphs=2 below=0 min-B_d=0.000000(exactly) attaining=1 witness=C] lacking{4..d+2}and{even 4..2d+2}=1 equal_not_K=0
+d=2 graphs=2 below=0 equal=1 equal_not_K=0
+n=5 k=2 edges=6 
+d=2 graphs=6 below=0 min-B_d=0.000000(exactly) attaining=1 witness=DFw lacking{4..d+2}and{even 4..2d+2}=1 equal_not_K=0
+d=2 graphs=6 below=0 equal=1 equal_not_K=0
+n=6 k=2 edges=8 
+d=2 graphs=24 below=0 min-B_d=0.000000(exactly) attaining=1 witness=E?~o lacking{4..d+2}and{even 4..2d+2}=0 equal_not_K=0
+d=2 graphs=24 below=0 equal=1 equal_not_K=0
+n=7 k=2 edges=10 
+d=2 graphs=148 below=0 min-B_d=0.000000(exactly) attaining=1 witness=F?B~o lacking{4..d+2}and{even 4..2d+2}=0 equal_not_K=0
+d=2 graphs=148 below=0 equal=1 equal_not_K=0
+n=8 k=2 edges=12 
+d=2 graphs=1312 below=0 min-B_d=0.000000(exactly) attaining=1 witness=G??F~w lacking{4..d+2}and{even 4..2d+2}=0 equal_not_K=0
+d=2 graphs=1312 below=0 equal=1 equal_not_K=0
+n=9 k=2 edges=14 
+d=2 graphs=15615 below=0 min-B_d=0.000000(exactly) attaining=1 witness=H???F~} lacking{4..d+2}and{even 4..2d+2}=0 equal_not_K=0
+d=2 graphs=15615 below=0 equal=1 equal_not_K=0
+n=6 k=3 edges=9 
+d=3 graphs=21 below=0 min-B_d=0.000000(exactly) attaining=1 witness=EFz_ lacking{4..d+2}and{even 4..2d+2}=3 equal_not_K=0
+d=3 graphs=21 below=0 equal=1 equal_not_K=0
+n=7 k=3 edges=12 
+d=3 graphs=131 below=0 min-B_d=0.000000(exactly) attaining=1 witness=F?~v_ lacking{4..d+2}and{even 4..2d+2}=2 equal_not_K=0
+d=3 graphs=131 below=0 equal=1 equal_not_K=0
+n=8 k=3 edges=15 
+d=3 graphs=1557 below=0 min-B_d=0.000000(exactly) attaining=1 witness=G?B~vo lacking{4..d+2}and{even 4..2d+2}=1 equal_not_K=0
+d=3 graphs=1557 below=0 equal=1 equal_not_K=0
+n=9 k=3 edges=18 
+d=3 graphs=34040 below=0 min-B_d=0.000000(exactly) attaining=1 witness=H??F~z{ lacking{4..d+2}and{even 4..2d+2}=1 equal_not_K=0
+d=3 graphs=34040 below=0 equal=1 equal_not_K=0
+n=8 k=4 edges=16 
+d=4 graphs=1312 below=0 min-B_d=0.000000(exactly) attaining=1 witness=G?~vf_ lacking{4..d+2}and{even 4..2d+2}=2 equal_not_K=0
+d=4 graphs=1312 below=0 equal=1 equal_not_K=0
+n=9 k=4 edges=20 
+d=4 graphs=27987 below=0 min-B_d=0.000000(exactly) attaining=1 witness=H?B~vrw lacking{4..d+2}and{even 4..2d+2}=2 equal_not_K=0
+d=4 graphs=27987 below=0 equal=1 equal_not_K=0
+n=9 k=3 edges=18 -d4
+d=3 graphs=16 below=0 min-B_d=0.912302 attaining=16 witness=H?zVf_{ lacking{4..d+2}and{even 4..2d+2}=0 equal_not_K=0
+d=3 graphs=16 below=0 equal=0 equal_not_K=0
+n=10 k=3 edges=21 -d4
+d=3 graphs=1188 below=0 min-B_d=0.225000 attaining=1 witness=I?BvUqw}? lacking{4..d+2}and{even 4..2d+2}=0 equal_not_K=0
+d=3 graphs=1188 below=0 equal=0 equal_not_K=0
+n=11 k=3 edges=24 -d4
+d=3 graphs=121011 below=0 min-B_d=0.225000 attaining=3 witness=J??FeW{~Fw? lacking{4..d+2}and{even 4..2d+2}=0 equal_not_K=0
+d=3 graphs=121011 below=0 equal=0 equal_not_K=0
+n=11 k=4 edges=28 -d5
+d=4 graphs=3749 below=0 min-B_d=0.978211 attaining=3749 witness=J?BDzzw}Fw? lacking{4..d+2}and{even 4..2d+2}=0 equal_not_K=0
+d=4 graphs=3749 below=0 equal=0 equal_not_K=0
+negative control 1: K_{2,6} tested against B_3 (must be rejected, exit status 1)
+d=3 graphs=1 below=1 min-B_d=-0.166667 attaining=1 witness=G??F~w lacking{4..d+2}and{even 4..2d+2}=1 equal_not_K=0
+spectrum exit status 1
+d=3 graphs=1 below=1 equal=0 equal_not_K=0
+check_cells.py exit status 1
+negative control 2: K_{3,5} minus an edge tested against B_3 (attains B_3 but is not K_{3,5}; must be rejected)
+d=3 graphs=1 below=0 min-B_d=0.000000(exactly) attaining=1 witness=GBzfF? lacking{4..d+2}and{even 4..2d+2}=1 equal_not_K=1
+spectrum exit status 1
+d=3 graphs=1 below=0 equal=1 equal_not_K=1
+check_cells.py exit status 1

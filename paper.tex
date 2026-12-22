@@ -1,0 +1,150 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.6cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\C}{\mathcal{C}}
+\emergencystretch=2em
+\title{Erd\H{o}s Problem 65(ii): complete bipartite graphs minimise\\ the harmonic sum of cycle lengths when $n\le 3k+1$}
+\author{Fernando Moreno Ruiz\thanks{The proofs, programs and text were produced by AI agents (Claude, Anthropic) and examined by a separate AI referee agent. Not checked by hand by a human mathematician. See Section~\ref{sec:how}.}}
+\date{22 December 2026, version 2}
+\begin{document}\maketitle
+
+\section{Statement}
+For a finite simple graph $G$ let $\C(G)$ be the set of lengths of its cycles and $s(G)=\sum_{\ell\in\C(G)}1/\ell$. For $k\ge2$ put
+\[B_k=\sum_{j=2}^{k}\frac1{2j}.\]
+If $n\ge 2k$ then $\C(K_{k,n-k})=\{4,6,\dots,2k\}$, so $s(K_{k,n-k})=B_k$. Erd\H{o}s (1981) conjectured that $K_{k,n-k}$ minimises $s$ among graphs with $n$ vertices and at least $k(n-k)$ edges \cite[Conjecture~1.1]{MMPS}; this is the second question of Erd\H{o}s Problem~65. Since adding edges can only add cycle lengths, ``at least $k(n-k)$ edges'' and ``exactly $k(n-k)$ edges'' (the form of the formal statement \cite{FC}) give the same inequality; Lemma~\ref{lem:exact} handles the equality case. For $k=1$ the bound $B_1=0$ is trivial and the extremal graph is not unique, so we take $k\ge2$.
+
+\begin{theorem}\label{thm:main}
+Let $k\ge2$ and $2k\le n\le 3k+1$. Every graph $G$ with $n$ vertices and at least $k(n-k)$ edges satisfies $s(G)\ge B_k$, with equality if and only if $G\cong K_{k,n-k}$.
+For $n<2k+1+2\sqrt{k-1}$, and for $k\le3$, the proof uses only results published with their proofs (and, for $k=3$, $n=10$, the computation of Section~\ref{sec:finite}). For $k\ge4$ and $2k+1+2\sqrt{k-1}\le n\le3k+1$ it also uses Theorem~1.7 of Brandt, Faudree and Goddard \cite{BFG}, whose proof is given in Brandt's thesis.
+\end{theorem}
+
+\begin{theorem}\label{thm:classes}
+The conclusion of Theorem~\ref{thm:main} also holds
+\begin{enumerate}
+\item[(a)] for triangle-free graphs $G$ when $2k\le n\le(2+\sqrt2)k$, and
+\item[(b)] for bipartite graphs $G$ when $2k\le n\le 4k+1$.
+\end{enumerate}
+\end{theorem}
+
+\paragraph{What was known.} Milojevi\'c, Montgomery, Pokrovskiy and Sudakov \cite[Theorem~1.2]{MMPS} prove the conjecture, with uniqueness, for all $n\ge2k$ when $k$ is sufficiently large; no value of the threshold is given. Psykovsky \cite{Psy} gives a computer-assisted proof of the inequality for $k=2$ and all $n$ (without uniqueness) and restrictions on a smallest counterexample for $k=3$. A preprint on GitHub \cite{Wy} proves the conjecture, with uniqueness, for $k\ge4$ and $2k\le n\le2k+4$. Canli \cite{Canli} checks every graph with $n\le11$ by computer, and the working report of Erd\H{o}s Problem a Day on Problem~65 checks $n\le10$.
+
+\paragraph{What is new.} Not covered by the sources above: Theorem~\ref{thm:main} for $k\ge4$ and $\max(12,2k+5)\le n\le3k+1$, and Theorem~\ref{thm:classes} for $\max(12,2k+5)\le n$ in its two ranges. The proofs are short and combine known theorems on cycle lengths (Section~2). Theorem~\ref{thm:classes} and the range $n<2k+1+2\sqrt{k-1}$ of Theorem~\ref{thm:main} need no result whose proof is unpublished; the rest of Theorem~\ref{thm:main} uses \cite[Theorem~1.7]{BFG} for graphs that contain a triangle. The problem for $n\ge 3k+2$ and small $k$ is not settled here.
+
+\section{Results used}
+We quote the statements. [EG] and [BFG] were read in the original (for [BFG], the authors' copy of October 1997, whose theorem numbers we use); [B] in its original abstract and in the restatements \cite[Theorem~2.12]{BFG} and \cite[Theorem~2.5]{MMPS}; [J] in the literal restatement \cite[Theorem~1.1]{KLZ}.
+\begin{itemize}
+\item[\textbf{[B]}] Brandt \cite{Brandt}: every non-bipartite graph of order $n$ with more than $(n-1)^2/4+1$ edges contains cycles of every length between $3$ and the length of a longest cycle.
+\item[\textbf{[EG]}] Erd\H{o}s and Gallai \cite[(2.7)]{EG}: every graph with $n$ nodes and more than $(n-1)l/2$ edges ($l\ge2$) contains a circuit with more than $l$ edges.
+\item[\textbf{[J]}] Jackson \cite{Jackson}, as stated in \cite[Theorem~1.1]{KLZ}: let $H$ be bipartite with parts $X,Y$, $|X|=a\ge2$, $|Y|=b$, and every vertex of $X$ of degree at least $\delta$, where $\delta\le b$. If $a\le\delta$ and $b\le2\delta-2$ then $H$ has a cycle of length $2a$.
+\item[\textbf{[BFG]}] Brandt, Faudree and Goddard \cite[Theorem~1.7]{BFG}: every nonbipartite graph $G$ of order $n$ with minimum degree $\delta(G)\ge(n+2)/3$ is weakly pancyclic (of girth 3 or 4). Weakly pancyclic means: it contains cycles of every length between the girth and the circumference. The paper notes that there is no connectivity requirement and that the proof is in Brandt's thesis.
+\item[\textbf{[D]}] (elementary) A graph with minimum degree $\delta\ge2$ has a cycle of length at least $\delta+1$: the last vertex of a longest path has all its neighbours on the path.
+\end{itemize}
+
+\section{Two inequalities}
+\begin{lemma}\label{lem:ineq}
+For every $k\ge2$: $\displaystyle\sum_{\ell=3}^{k+1}\frac1\ell>B_k$, and $B_{k+1}>B_k$.
+\end{lemma}
+\begin{proof}
+Let $H_k=\sum_{i\le k}1/i$, so $B_k=(H_k-1)/2$ and the first difference is $F(k)=H_k/2+1/(k+1)-1$. Then $F(2)=1/12>0$ and $F(k+1)-F(k)=\frac{k}{2(k+1)(k+2)}>0$. The second claim is clear.
+\end{proof}
+
+\section{Proofs}
+Throughout, $\mathcal G$ is one of three classes, each closed under taking subgraphs and containing every $K_{k,m}$: all graphs, triangle-free graphs, bipartite graphs. For $n\ge2k$ let $P_{\mathcal G}(k,n)$ be the statement: every $G\in\mathcal G$ with $n$ vertices and at least $k(n-k)$ edges has $s(G)\ge B_k$, with equality only for $K_{k,n-k}$.
+
+We use repeatedly that $\C(H)\subseteq\C(G)$ for $H\subseteq G$, and that $\C(K_{k,m})=\{4,\dots,2k\}$ for $m\ge k$; hence a graph containing $K_{k,m}$ and also a cycle of length $3$ or of length $>2k$ has $s>B_k$.
+
+\begin{lemma}[exact edge number]\label{lem:exact}
+If the conclusion of $P_{\mathcal G}(k,n)$ holds for graphs in $\mathcal G$ with exactly $k(n-k)$ edges, then $P_{\mathcal G}(k,n)$ holds.
+\end{lemma}
+\begin{proof}
+Let $e(G)>k(n-k)$ and let $H$ be a spanning subgraph with exactly $k(n-k)$ edges; $H\in\mathcal G$. Then $s(G)\ge s(H)\ge B_k$. If $s(G)=B_k$ then $s(H)=B_k$, so $H\cong K_{k,n-k}$, and an edge of $G$ not in $H$ joins two vertices of one part; with any vertex of the other part (both parts have at least $k\ge2$ vertices) it forms a triangle, so $s(G)\ge B_k+1/3$, a contradiction.
+\end{proof}
+
+\begin{lemma}[base case]\label{lem:base}
+$P_{\mathcal G}(k,2k)$ holds for all three classes.
+\end{lemma}
+\begin{proof}
+It suffices to treat all graphs. By Lemma~\ref{lem:exact} let $e(G)=k^2$ and $n=2k$. If $G$ is bipartite with parts of sizes $a+b=2k$, then $k^2\le ab\le k^2$ forces $a=b=k$ and $G=K_{k,k}$. Otherwise $G$ is non-bipartite and $k^2>(2k-1)^2/4+1$ (equivalent to $k>5/4$), so by [B] it has cycles of all lengths from $3$ to its circumference $L$. By [EG] with $l=k$, since $k^2>(2k-1)k/2$, we get $L\ge k+1$. Hence $s(G)\ge\sum_{\ell=3}^{k+1}1/\ell>B_k$ by Lemma~\ref{lem:ineq}.
+\end{proof}
+
+\begin{lemma}[a vertex of small degree]\label{lem:low}
+Let $n>2k$ and assume $P_{\mathcal G}(k,n-1)$. Let $G\in\mathcal G$ have $n$ vertices, $e(G)=k(n-k)$ and a vertex $v$ of degree at most $k$. Then $s(G)\ge B_k$, with equality only for $K_{k,n-k}$.
+\end{lemma}
+\begin{proof}
+$G-v\in\mathcal G$ has $n-1\ge2k$ vertices and at least $k(n-1-k)$ edges, so $s(G)\ge s(G-v)\ge B_k$. Suppose $s(G)=B_k$. Then $s(G-v)=B_k$, so $G-v\cong K_{k,n-1-k}$ with parts $A$, $|A|=k$, and $B$, $|B|=n-1-k\ge k$. This graph has exactly $k(n-1-k)$ edges, so $\deg v=k$.
+If $v$ has neighbours $a\in A$ and $b\in B$, then $vab$ is a triangle. If $N(v)\subseteq A$ then $N(v)=A$ and $G\cong K_{k,n-k}$. If $N(v)\subseteq B$ and $|B|=k$ then $N(v)=B$ and $G\cong K_{k,k+1}=K_{k,n-k}$. If $N(v)\subseteq B$ and $|B|\ge k+1$, take neighbours $b_1\ne b_2$ of $v$; $K_{k,|B|}$ contains a $b_1$--$b_2$ path through all of $A$ and $k-1$ further vertices of $B$, of length $2k$, which with $v$ gives a cycle of length $2k+2$. In the first and last cases $s(G)>B_k$, a contradiction.
+\end{proof}
+
+\begin{lemma}[cycles $4,6,\dots,2k+2$]\label{lem:jackson}
+Let $X$ be an independent set of $G$ with $|X|\ge k+1$ in which every vertex has degree at least $k+1$, and suppose $|V(G)\setminus X|\le2k$. Then $G$ has cycles of lengths $4,6,\dots,2k+2$, so $s(G)\ge B_{k+1}>B_k$.
+\end{lemma}
+\begin{proof}
+Let $Y=V(G)\setminus X$. For $2\le j\le k+1$ choose $X_j\subseteq X$ with $|X_j|=j$ and let $H_j$ be the bipartite graph of the edges of $G$ between $X_j$ and $Y$. As $X$ is independent, every vertex of $X_j$ has all its at least $k+1$ neighbours in $Y$. Apply [J] with $\delta=k+1\le|Y|$: $|X_j|=j\le\delta$ and $|Y|\le2k=2\delta-2$. So $H_j\subseteq G$ has a cycle of length $2j$.
+\end{proof}
+
+\noindent\emph{Remaining case.} After Lemmas~\ref{lem:exact} and~\ref{lem:low} it remains to treat $n>2k$, $e(G)=k(n-k)$ and $\delta(G)\ge k+1$. Then $n(k+1)\le 2k(n-k)$, i.e.\ $n\ge 2k^2/(k-1)$; for $k=2$ this means $n\ge8$.
+
+\begin{proposition}[triangle-free]\label{prop:tf}
+Let $G$ be triangle-free with $n\le(2+\sqrt2)k$ vertices, $e(G)=k(n-k)$ and $\delta(G)\ge k+1$. Then $s(G)>B_k$.
+\end{proposition}
+\begin{proof}
+Let $v$ have maximum degree $\Delta\ge2e(G)/n=2k(n-k)/n$ and $X=N(v)$, independent since $G$ is triangle-free, with $|X|\ge k+1$. Now $n-\Delta\le n-2k(n-k)/n\le2k$, because $n^2-4kn+2k^2\le0$ for $(2-\sqrt2)k\le n\le(2+\sqrt2)k$. Apply Lemma~\ref{lem:jackson}.
+\end{proof}
+
+\begin{proposition}[bipartite]\label{prop:bip}
+Let $G$ be bipartite with $2k<n\le4k+1$ vertices and $\delta(G)\ge k+1$. Then $s(G)>B_k$.
+\end{proposition}
+\begin{proof}
+Let $Q$ be a larger part and $X=Q$. Then $|Q|\ge n/2>k$ and $|V(G)\setminus Q|\le\lfloor n/2\rfloor\le2k$. Apply Lemma~\ref{lem:jackson}.
+\end{proof}
+
+\begin{proposition}[with a triangle]\label{prop:tri}
+Let $G$ contain a triangle, have $n\le3k+1$ vertices, $e(G)=k(n-k)$ and $\delta(G)\ge k+1$. Then $s(G)>B_k$.
+\end{proposition}
+\begin{proof}
+$G$ is non-bipartite and its circumference is at least $\delta+1\ge k+2$ by [D]. It suffices that $G$ has cycles of every length from $3$ to its circumference, for then $s(G)\ge\sum_{\ell=3}^{k+2}1/\ell>B_k$ by Lemma~\ref{lem:ineq}.
+(a) If $n<2k+1+2\sqrt{k-1}$, then $n^2-(4k+2)n+4k^2+5<0$, which is $k(n-k)>(n-1)^2/4+1$, and [B] gives these cycles.
+(b) In general $\delta(G)\ge k+1\ge(n+2)/3$, and [BFG] gives cycles of every length from the girth, $3$, to the circumference.
+\end{proof}
+
+\begin{proof}[Proof of Theorems~\ref{thm:main} and~\ref{thm:classes}]
+Fix $k$ and induct on $n$, starting from Lemma~\ref{lem:base}. By Lemma~\ref{lem:exact} we may assume $e(G)=k(n-k)$, and by Lemma~\ref{lem:low} that $\delta(G)\ge k+1$; in the remaining case we show $s(G)>B_k$, so equality occurs only for $K_{k,n-k}$.
+For Theorem~\ref{thm:main}: if $G$ has a triangle use Proposition~\ref{prop:tri}; part~(a) covers $n<2k+1+2\sqrt{k-1}$ (for $k=3$ this is $n\le9$; $n=10$ is covered by the computation of Section~\ref{sec:finite}), and part~(b) the rest. If not, and $k\ge3$, then $n\le3k+1\le(2+\sqrt2)k$ and Proposition~\ref{prop:tf} applies; for $k=2$ the remaining case needs $n\ge8>3k+1$ and is empty.
+For Theorem~\ref{thm:classes}(a) use Proposition~\ref{prop:tf}, and for (b) Proposition~\ref{prop:bip}; both classes are closed under deleting vertices and edges, as Lemmas~\ref{lem:exact} and~\ref{lem:low} require.
+\end{proof}
+
+\section{Finite checks}\label{sec:finite}
+Two programs written independently compute the exact set of cycle lengths of every graph produced by \texttt{geng} (nauty 2.9.3) and compare $s(G)$ with $B_k$ in exact arithmetic. One, \texttt{spectrum.cpp}, uses dynamic programming over vertex subsets; the other, \texttt{check\_cells.py}, uses depth-first search and only the Python standard library. Both were run on all graphs with exactly $k(n-k)$ edges for
+\[(n,k)\in\{(4,2),(5,2),\dots,(9,2),\ (6,3),\dots,(9,3),\ (8,4),(9,4)\},\]
+and on the graphs with $\delta\ge k+1$ for $(n,k)=(9,3),(10,3),(11,3)$ and $(11,4)$. No graph has $s(G)<B_k$, and only $K_{k,n-k}$ attains $B_k$; both programs test that a graph attaining $B_k$ is $K_{k,n-k}$ and exit with a non-zero status otherwise, or if some graph is below $B_k$. Deliberately wrong inputs ($K_{2,6}$ tested against $B_3$, and $K_{3,5}$ minus an edge against $B_3$) are rejected. These checks overlap Canli's exhaustive computation for $n\le11$ \cite{Canli}; the independent referee agent also checked $(n,k)=(12,4)$ with $\delta\ge5$ ($5\,541\,445$ graphs) with its own program, with the same outcome.
+
+\begin{remark}
+By Lemma~\ref{lem:low}, the statement for $(k,n)$ follows from the one for $(k,n-1)$ together with a check of the graphs with $\delta\ge k+1$. Thus the checks at $(10,3)$ and $(11,3)$ prove the theorem for $k=3$, $n\le11$ without [BFG] (for $n\le11$ this is also in \cite{Canli}).
+\end{remark}
+
+\section{Limits, and what the proof does not give}
+For $n\ge3k+2$ and small $k$ the problem stays open. Lemma~\ref{lem:jackson} needs $|V\setminus X|\le2k$, and [BFG] needs $\delta\ge(n+2)/3$. Two related results do not imply ours: J.~Lin \cite{Lin} finds $k$ admissible cycles (lengths in arithmetic progression with difference 1 or 2) at the same edge threshold, without fixing where they start; Nikiforov and Schelp \cite{NS} obtain many cycle lengths when $\delta\ge n/c$ for $n$ sufficiently large.
+
+\section{How this was produced}\label{sec:how}
+All the work was done by AI agents (Claude Opus, Anthropic, in Claude Code). A coordinating agent wrote the first proof. A second agent checked every step and read each cited statement in a source. A third agent proposed the bipartite range. An independent referee agent, which had not taken part, examined version~1 from scratch, re-derived each step, re-read the sources and re-ran the checks with its own program; it found no error and asked for the changes made in this version (the scope of the dependence on [BFG], the missing references \cite{Wy,Canli}, and an exit status for \texttt{spectrum.cpp}). The human author chose to submit the work and did not verify the mathematics by hand. Programs and data: \url{https://github.com/f3rnandomoreno/erdos-65-harmonic-cycle-lengths}.
+
+\begin{thebibliography}{99}\small
+\bibitem{BFG} S.~Brandt, R.~Faudree, W.~Goddard, Weakly pancyclic graphs, \emph{J. Graph Theory} 27 (1998) 141--176. Authors' copy: \url{http://people.cs.clemson.edu/~goddard/papers/weakpanFinal.pdf}.
+\bibitem{Canli} A.~Canli, Erd\H{o}s's harmonic sum of cycle lengths: exhaustive check for graphs on at most 11 vertices, \url{https://github.com/arhancanli/quantavane-harmonic-cycle-lengths} (2026).
+\bibitem{FC} Google DeepMind, Formal Conjectures, \texttt{ErdosProblems/65.lean}, \url{https://github.com/google-deepmind/formal-conjectures}.
+\bibitem{Brandt} S.~Brandt, A sufficient condition for all short cycles, \emph{Discrete Appl. Math.} 79 (1997) 63--66. Also \cite[Theorem~2.12]{BFG} and \cite[Theorem~2.5]{MMPS}.
+\bibitem{EG} P.~Erd\H{o}s, T.~Gallai, On maximal paths and circuits of graphs, \emph{Acta Math. Acad. Sci. Hungar.} 10 (1959) 337--356, \url{https://users.renyi.hu/~p_erdos/1959-10.pdf}.
+\bibitem{Jackson} B.~Jackson, Cycles in bipartite graphs, \emph{J. Combin. Theory Ser. B} 30 (1981) 332--342.
+\bibitem{KLZ} A.~Kostochka, R.~Luo, D.~Zirlin, Super-pancyclic hypergraphs and bipartite graphs, \url{https://arxiv.org/abs/1905.03758}.
+\bibitem{Lin} J.~Lin, \url{https://arxiv.org/abs/2603.27975}.
+\bibitem{MMPS} A.~Milojevi\'c, R.~Montgomery, A.~Pokrovskiy, B.~Sudakov, Minimising the harmonic sum of cycle lengths, \url{https://arxiv.org/abs/2609.26401} (2026).
+\bibitem{NS} V.~Nikiforov, R.~Schelp, Cycle lengths in graphs with large minimum degree, \emph{J. Graph Theory} 52 (2006) 157--170.
+\bibitem{Wy} Sharp harmonic cycle-length inequalities for complete multipartite graphs, preprint (October 2026), \url{https://github.com/wyattfleetcontrols/harmonic-cycle-lengths}.
+\bibitem{Psy} V.~Psykovsky, Harmonic sums of cycle lengths in sparse graphs, Zenodo, \url{https://doi.org/10.5281/zenodo.25189121} (2026).
+\end{thebibliography}
+\end{document}
